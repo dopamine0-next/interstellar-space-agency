@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jelajah Angkasa – Informasi Luar Angkasa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigasi -->
+  <nav aria-label="Navigasi utama">
+    <b>Integrated Space Astronomy</b>
+    <button id="burger" aria-label="Buka menu">Menu</button>
+    <ul id="menu">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#planet">Planet</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#misi">Misi</a></li>
+      <li><a href="#media">Media</a></li>
+      <li><a href="#kuis">Kuis</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- Konten Utama -->
+  <main>
+    <!-- Hero / Beranda -->
+    <section id="beranda">
+      <video id="bgvid" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="baground.mp4" type="video/mp4">
+      </video>
+      <div class="hero">
+        <h1>Selamat datang di ISA (Interstellar Space Agency)</h1>
+        <p>Gerbang eksplorasi antariksa untuk mengenal, mempelajari, dan menemukan keajaiban alam semesta tanpa batas.</p>
+        <a class="btn pri" href="#planet">Lihat data planet</a>
+        <a class="btn" href="#media">Tonton siaran langsung</a>
+      </div>
+    </section>
+
+    <!-- Eksplorasi Planet -->
+    <section id="planet">
+      <h2>Jelajahi planet</h2>
+      <p class="lead">Pilih planet untuk melihat foto, ukuran, lama hari dan tahun, serta suhunya.</p>
+
+      <div class="tabs" id="ptabs"></div>
+      <div class="card pl" id="pcard"></div>
+
+      <div class="card calc">
+        <h3>Berapa berat badan Anda di sana?</h3>
+        <label for="kg">Berat badan di Bumi (kg)</label>
+        <input id="kg" type="number" min="1" max="300" value="60">
+        <output id="kgout" aria-live="polite"></output>
+      </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri">
+      <h2>Galeri</h2>
+      <p class="lead">Klik foto untuk memperbesar. Gunakan tombol Berikutnya untuk berpindah foto.</p>
+      <div class="gal" id="gal"></div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lb" role="dialog" aria-modal="true" aria-label="Pratinjau gambar galeri">
+      <img id="lbimg" alt="">
+      <p id="lbcap"></p>
+      <div>
+        <button class="btn" id="lbprev">Sebelumnya</button>
+        <button class="btn" id="lbnext">Berikutnya</button>
+        <button class="btn pri" id="lbclose">Tutup</button>
+      </div>
+    </div>
+
+    <!-- Linimasa Misi -->
+    <section id="misi">
+      <h2>Tonggak penjelajahan antariksa</h2>
+      <p class="lead">Filter berdasarkan jenis misi untuk melihat peristiwa yang Anda cari.</p>
+      <div class="tabs" id="ftabs"></div>
+      <div class="tl" id="tl"></div>
+    </section>
+
+    <!-- Media & Tautan -->
+    <section id="media">
+      <h2>Video dan peta langit interaktif</h2>
+      <p class="lead">Pilih sumber di bawah. Tampilan dimuat di dalam halaman ini (iframe). Butuh koneksi internet.</p>
+      <div class="tabs" id="mtabs"></div>
+      <iframe class="frame" id="frame" title="Tampilan interaktif" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      <p class="frame-note">
+        <a class="btn" id="fout" target="_blank" rel="noopener noreferrer">Buka di tab baru</a>
+        <span>Jika bingkai kosong, situs tersebut mungkin memblokir penyematan. Gunakan tombol ini.</span>
+      </p>
+
+      <h3 class="sub-heading">Video dari berkas</h3>
+      <p class="lead">Elemen video HTML5. Memutar berkas <code>nancy-grace.mp4</code> dari folder proyek.</p>
+      <video class="frame" controls preload="none" poster="https://commons.wikimedia.org/wiki/Special:FilePath/NASA-Apollo8-Dec24-Earthrise.jpg?width=900">
+        <source src="nancy-grace.mp4" type="video/mp4">
+        Peramban Anda tidak mendukung pemutar video.
+      </video>
+
+      <h3 class="sub-heading">Sumber resmi (tautan keluar)</h3>
+      <div class="links">
+        <a class="card" href="https://www.nasa.gov" target="_blank" rel="noopener noreferrer">
+          <b>NASA</b><br><small>Berita dan misi Amerika Serikat</small>
+        </a>
+        <a class="card" href="https://www.esa.int" target="_blank" rel="noopener noreferrer">
+          <b>ESA</b><br><small>Badan Antariksa Eropa</small>
+        </a>
+        <a class="card" href="https://www.isro.gov.in" target="_blank" rel="noopener noreferrer">
+          <b>ISRO</b><br><small>Badan antariksa India</small>
+        </a>
+        <a class="card" href="https://www.lapan.go.id" target="_blank" rel="noopener noreferrer">
+          <b>LAPAN</b><br><small>Riset antariksa Indonesia</small>
+        </a>
+        <a class="card" href="https://id.wikipedia.org/wiki/Tata_Surya" target="_blank" rel="noopener noreferrer">
+          <b>Wikipedia: Tata Surya</b><br><small>Ensiklopedia bahasa Indonesia</small>
+        </a>
+      </div>
+    </section>
+
+    <!-- Kuis -->
+    <section id="kuis">
+      <h2>Uji pengetahuan Anda</h2>
+      <p class="lead">Lima pertanyaan tentang Tata Surya.</p>
+      <div class="card" id="quiz"></div>
+    </section>
+
+    <!-- Kontak & Fakta -->
+    <section id="kontak">
+      <h2>Kirim pertanyaan</h2>
+      <p class="lead">Ada topik antariksa yang ingin dibahas? Isi formulir ini.</p>
+
+      <div class="two">
+        <form class="card" id="form" novalidate>
+          <label for="nm">Nama</label>
+          <input id="nm" name="name" autocomplete="name">
+          <div class="err" id="e1" role="alert"></div>
+
+          <label for="em">Email</label>
+          <input id="em" name="email" type="email" autocomplete="email">
+          <div class="err" id="e2" role="alert"></div>
+
+          <label for="ms">Pertanyaan</label>
+          <textarea id="ms" name="message" rows="4"></textarea>
+          <div class="err" id="e3" role="alert"></div>
+
+          <button class="btn pri" type="submit">Kirim pertanyaan</button>
+          <p id="ok" class="success-msg" aria-live="polite"></p>
+        </form>
+
+        <div class="card">
+          <h3>Tahukah Anda?</h3>
+          <p id="fact" class="fact-text"></p>
+          <button class="btn" id="nf">Fakta lain</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 ISA – Interstellar Space Agency. All Rights Reserved. Designed &amp; Developed by ISA Team. Exploring Beyond the Boundaries of the Universe.</p>
+    <p class="team">Muhamad Ridho, Siti Marwah, Salsabila NSSurani</p>
+  </footer>
+
+  <!-- Kontrol Audio & Scroll -->
+  <audio id="bgm" src="lagunya.mp3" loop preload="auto"></audio>
+  <button id="snd" aria-label="Matikan musik" aria-pressed="true" title="Musik latar">&#128266;</button>
+  <button id="top" aria-label="Kembali ke atas">&uarr;</button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
